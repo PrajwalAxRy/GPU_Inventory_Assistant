@@ -1,0 +1,457 @@
+/* Riley 2 tokens, scoped to this app only (assets/tokens.css, unmodified values). */
+:root {
+  --r2-paper: #F7F8F8;
+  --r2-canvas: #ECECEC;
+  --r2-linen: #E5E5E6;
+  --r2-inset: #D8D9DC;
+
+  --r2-line: #D5D8DC;
+  --r2-line-strong: #BEC3C9;
+  --r2-line-ink: #0F141A;
+
+  --r2-ink: #0F141A;
+  --r2-body: #4A515B;
+  --r2-muted: #5C636D;
+  --r2-faint: #8A9099;
+
+  --r2-accent: #1580C6;
+  --r2-accent-text: #0B5E99;
+  --r2-accent-solid: #1272B4;
+  --r2-accent-wash: #E7F3FD;
+  --r2-accent-line: rgba(21, 128, 198, 0.35);
+
+  --r2-action: #0F141A;
+  --r2-action-hover: #262E38;
+  --r2-on-action: #FFFFFF;
+
+  --r2-positive: #1A6B42;
+  --r2-positive-wash: #E9F3EE;
+  --r2-caution: #795005;
+  --r2-caution-wash: #F7F0DF;
+  --r2-critical: #AC2A19;
+  --r2-critical-wash: #F8ECEA;
+  --r2-info: #17548F;
+  --r2-info-wash: #E9F0F8;
+
+  --r2-r-sm: 6px;
+  --r2-r-md: 10px;
+  --r2-r-lg: 14px;
+  --r2-r-xl: 18px;
+  --r2-r-pill: 999px;
+
+  --r2-lift: 0 1px 2px -1px rgba(15,20,26,.10), 0 3px 8px -2px rgba(15,20,26,.08);
+  --r2-lift-panel: 0 1px 2px -1px rgba(15,20,26,.10), 0 6px 16px -4px rgba(15,20,26,.10), 0 20px 44px -8px rgba(15,20,26,.10);
+
+  --r2-font-sans: 'Geist', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --r2-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+html, body, [class*="css"] { font-family: var(--r2-font-sans) !important; letter-spacing: -0.008em; }
+
+/* grain layer */
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.stApp { background: var(--r2-canvas); }
+
+/* ==========================================================================
+   QUERY MANIFEST — the left panel redesigned as a requisition slip torn from
+   a lab pick-ticket pad, not a generic settings rail. A perforated edge
+   (punch-hole tear line) separates it from the canvas; each filter is a
+   coded manifest field (PLT / QTR / REQ / PRI / STA / LOC / PO# / KEY) in
+   the same mono vocabulary as the asset-tag chips elsewhere in the app; a
+   stamped tally at the foot reads "LINES MATCHED" the way a pick-ticket
+   reads a quantity stamp. Signature element: the perforation + field codes.
+   ========================================================================== */
+section[data-testid="stSidebar"] {
+  background: var(--r2-paper);
+  border-right: none;
+  position: relative;
+  padding-right: 10px;
+}
+section[data-testid="stSidebar"]::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 9px;
+  background-image: radial-gradient(circle, var(--r2-canvas) 3.2px, transparent 3.4px);
+  background-size: 9px 16px;
+  background-position: 0 6px;
+  border-right: 1px solid var(--r2-line-strong);
+}
+section[data-testid="stSidebar"] * { color: var(--r2-body); }
+
+.r2-manifest-stamp {
+  border: 1px solid var(--r2-line-ink);
+  border-radius: var(--r2-r-sm);
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.r2-manifest-stamp::before,
+.r2-manifest-stamp::after {
+  content: "";
+  position: absolute;
+  width: 7px; height: 7px;
+  border: 1px solid var(--r2-line-ink);
+  top: 3px; border-bottom: none;
+}
+.r2-manifest-stamp::before { left: 3px; border-right: none; }
+.r2-manifest-stamp::after { right: 3px; border-left: none; }
+.r2-manifest-stamp__title {
+  font-family: var(--r2-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--r2-ink);
+}
+.r2-manifest-stamp__sub {
+  font-family: var(--r2-font-mono);
+  font-size: 10.5px;
+  color: var(--r2-faint);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+/* each field: mono code lockup instead of a plain label */
+section[data-testid="stSidebar"] .stSelectbox,
+section[data-testid="stSidebar"] .stTextInput {
+  border-bottom: 1px solid var(--r2-line);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+section[data-testid="stSidebar"] label p {
+  font-family: var(--r2-font-mono) !important;
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--r2-muted) !important;
+}
+section[data-testid="stSidebar"] label p::first-line { color: var(--r2-ink) !important; }
+
+section[data-testid="stSidebar"] input,
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+  background: var(--r2-linen) !important;
+  border: 1px solid var(--r2-line) !important;
+  border-radius: 4px !important;
+}
+section[data-testid="stSidebar"] input:focus,
+section[data-testid="stSidebar"] div[data-baseweb="select"]:focus-within > div {
+  border-color: var(--r2-accent) !important;
+  box-shadow: 0 0 0 3px var(--r2-accent-wash) !important;
+}
+
+/* tally readout pinned at the foot of the manifest */
+.r2-manifest-tally {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--r2-line-strong);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.r2-manifest-tally__label {
+  font-family: var(--r2-font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--r2-faint);
+}
+.r2-manifest-tally__value {
+  font-family: var(--r2-font-mono);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--r2-ink);
+  letter-spacing: -0.01em;
+}
+.r2-manifest-tally__value span {
+  font-size: 12px;
+  color: var(--r2-faint);
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+h1, h2, h3 { color: var(--r2-ink); font-weight: 600; letter-spacing: -0.015em; }
+h1 { font-size: clamp(32px, 3.4vw, 44px); }
+h2 { font-size: clamp(24px, 2.2vw, 32px); }
+h3 { font-size: 20px; }
+p, li, span, label, div { color: var(--r2-body); }
+
+/* metrics as figure-tier numerals */
+div[data-testid="stMetric"] {
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-lg);
+  padding: 16px 18px;
+}
+div[data-testid="stMetricValue"] {
+  font-family: var(--r2-font-mono);
+  font-weight: 500;
+  color: var(--r2-ink);
+  letter-spacing: -0.01em;
+}
+div[data-testid="stMetricLabel"] {
+  font-family: var(--r2-font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--r2-muted);
+}
+
+/* buttons: near-black action, pill radius */
+.stButton > button, .stDownloadButton > button {
+  background: var(--r2-action);
+  color: var(--r2-on-action) !important;
+  border: none;
+  border-radius: var(--r2-r-pill);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 0.5rem 1.1rem;
+  transition: background 150ms;
+}
+.stButton > button:hover, .stDownloadButton > button:hover { background: var(--r2-action-hover); }
+.stButton > button p, .stDownloadButton > button p { color: var(--r2-on-action) !important; }
+
+/* tabs: accent underline on active */
+button[data-baseweb="tab"] {
+  color: var(--r2-muted) !important;
+  font-weight: 500;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+  color: var(--r2-ink) !important;
+  border-bottom: 2px solid var(--r2-accent) !important;
+}
+div[data-baseweb="tab-highlight"] { background-color: var(--r2-accent) !important; }
+
+/* cards via container border */
+div[data-testid="stExpander"], div[data-testid="stForm"] {
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line) !important;
+  border-radius: var(--r2-r-lg) !important;
+}
+
+/* dataframes / tables */
+div[data-testid="stDataFrame"] {
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-md);
+  overflow: hidden;
+}
+
+/* chat */
+div[data-testid="stChatMessage"] {
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-lg);
+}
+
+/* inputs */
+input, textarea, select {
+  border-radius: var(--r2-r-md) !important;
+  border: 1px solid var(--r2-line) !important;
+  background: var(--r2-paper) !important;
+}
+input:focus, textarea:focus {
+  border-color: var(--r2-accent) !important;
+  box-shadow: 0 0 0 3px var(--r2-accent-wash) !important;
+}
+
+/* status chips (rendered via markdown spans with these classes) */
+.r2-chip {
+  display: inline-block;
+  font-family: var(--r2-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: var(--r2-r-sm);
+  border: 1px solid var(--r2-line);
+  background: var(--r2-linen);
+  color: var(--r2-body);
+}
+.r2-chip--positive { background: var(--r2-positive-wash); color: var(--r2-positive); border-color: transparent; }
+.r2-chip--caution { background: var(--r2-caution-wash); color: var(--r2-caution); border-color: transparent; }
+.r2-chip--critical { background: var(--r2-critical-wash); color: var(--r2-critical); border-color: transparent; }
+.r2-chip--accent { background: var(--r2-accent-wash); color: var(--r2-accent-text); border-color: transparent; }
+
+/* ==========================================================================
+   SIGNATURE — the asset tag.
+   This app's real data is physically tagged hardware (EMBLAB28508, ATS-4368).
+   Every record ID, PO, and evidence citation borrows that vocabulary: a
+   die-cut label with a punched hole, mono type, dashed edge. Evidence stops
+   reading as grey metadata and reads as the object it actually refers to.
+   Two variants: solid edge = a workbook-reported fact. Dashed edge = a
+   computed recommendation — the visual distinction the DQ spec requires.
+   ========================================================================== */
+.r2-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--r2-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--r2-r-sm);
+  border: 1px solid var(--r2-line-strong);
+  background: var(--r2-paper);
+  color: var(--r2-ink);
+  white-space: nowrap;
+}
+.r2-tag::before {
+  content: "";
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--r2-canvas);
+  border: 1px solid var(--r2-line-strong);
+  flex: none;
+}
+.r2-tag--evidence {
+  border-style: dashed;
+  color: var(--r2-muted);
+  background: transparent;
+  font-size: 10.5px;
+}
+.r2-tag--recommendation {
+  border-style: dashed;
+  border-color: var(--r2-accent-line);
+  background: var(--r2-accent-wash);
+  color: var(--r2-accent-text);
+}
+.r2-tag--recommendation::before { background: var(--r2-accent-wash); border-color: var(--r2-accent); }
+.r2-tag--fact::before { background: var(--r2-ink); border-color: var(--r2-ink); }
+
+/* ==========================================================================
+   INSTRUMENT READOUT — replaces four disconnected metric tiles with one
+   panel, divided by ticks like a multimeter. The live dot is the one motion
+   moment in the app: it says "this session is reading the workbook live."
+   ========================================================================== */
+.r2-readout {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--r2-linen);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-lg);
+  overflow: hidden;
+}
+.r2-readout__item {
+  flex: 1 1 160px;
+  padding: 14px 20px;
+  border-left: 1px solid var(--r2-line);
+}
+.r2-readout__item:first-child { border-left: none; }
+.r2-readout__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--r2-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--r2-muted);
+  margin-bottom: 4px;
+}
+.r2-readout__value {
+  font-family: var(--r2-font-mono);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  color: var(--r2-ink);
+  line-height: 1;
+}
+.r2-live-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--r2-accent);
+  flex: none;
+  animation: r2-pulse 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .r2-live-dot { animation: none; } }
+@keyframes r2-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--r2-accent-line); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 4px transparent; }
+}
+
+/* ==========================================================================
+   CONFIDENCE METER — reconciliation's four metric tiles collapse into one
+   proportional bar. Segment order and color map directly to match
+   classification, so the bar itself IS the count, not decoration on it.
+   ========================================================================== */
+.r2-meter {
+  display: flex;
+  height: 10px;
+  border-radius: var(--r2-r-sm);
+  overflow: hidden;
+  border: 1px solid var(--r2-line);
+  background: var(--r2-inset);
+}
+.r2-meter__seg { height: 100%; }
+.r2-meter__seg--exact { background: var(--r2-positive); }
+.r2-meter__seg--probable { background: var(--r2-accent); }
+.r2-meter__seg--possible { background: var(--r2-caution); }
+.r2-meter__seg--unmatched { background: var(--r2-faint); }
+
+.r2-meter-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 10px;
+  font-family: var(--r2-font-mono);
+  font-size: 12px;
+  color: var(--r2-body);
+}
+.r2-meter-legend__item { display: flex; align-items: center; gap: 6px; }
+.r2-meter-legend__dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.r2-meter-legend__dot--exact { background: var(--r2-positive); }
+.r2-meter-legend__dot--probable { background: var(--r2-accent); }
+.r2-meter-legend__dot--possible { background: var(--r2-caution); }
+.r2-meter-legend__dot--unmatched { background: var(--r2-faint); }
+
+/* ==========================================================================
+   GUIDANCE CARD — Request Guidance's recommendation, given a left rule
+   instead of bold markdown text so it reads as a decision, not a sentence.
+   ========================================================================== */
+.r2-guidance-card {
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-left: 3px solid var(--r2-accent);
+  border-radius: var(--r2-r-md);
+  padding: 14px 18px;
+  margin: 10px 0 18px 0;
+}
+.r2-guidance-card__label {
+  font-family: var(--r2-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--r2-accent-text);
+  margin-bottom: 4px;
+}
+.r2-guidance-card__body { color: var(--r2-ink); font-size: 15px; }
+
+/* Eyebrow + hero rule */
+.r2-eyebrow {
+  font-family: var(--r2-font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--r2-muted);
+  margin-bottom: 6px;
+}
+.r2-hero-rule { border: none; border-top: 1px solid var(--r2-line); margin: 20px 0 24px 0; }
+
+/* filter multiselect tags: neutral, not Streamlit's default red */
+span[data-tag] {
+  background-color: var(--r2-linen) !important;
+  border: 1px solid var(--r2-line-strong) !important;
+  color: var(--r2-ink) !important;
+  border-radius: var(--r2-r-sm) !important;
+}
+span[data-tag] span { color: var(--r2-ink) !important; }
+span[data-tag] button { color: var(--r2-muted) !important; }
+span[data-tag] svg { stroke: var(--r2-muted) !important; }
