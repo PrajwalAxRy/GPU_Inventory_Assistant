@@ -1,0 +1,968 @@
+/* ============================================================================
+   RILEY 2 — component recipes
+   ----------------------------------------------------------------------------
+   IMPORT THIS INTO @layer components. Not unlayered.
+
+       @import "./riley.css" layer(components);
+
+   Unlayered, a `.r2-card { margin: 0 }` silently beats every Tailwind spacing
+   utility on the same element regardless of specificity. It produces no error
+   and the page still looks plausible, so it is only ever caught by measuring a
+   computed style. See references/pitfalls.md §1.
+
+   Tailwind is for LAYOUT ONLY — flex, grid, spacing, sizing. Every colour,
+   border, shadow and type value in this file reads a token. No literals.
+   ========================================================================= */
+
+/* ============================================================================
+   1. TYPE
+   These exist so a component always has a token-backed way to say a size.
+   `text-[15px]` is the leak that puts an unnamed step into the system.
+   ========================================================================= */
+
+.r2-display {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-display);
+  font-weight: var(--r2-w-semibold);
+  letter-spacing: var(--r2-tracking-display);
+  line-height: var(--r2-leading-display);
+  color: var(--r2-ink);
+  text-wrap: balance;
+}
+
+.r2-h1 {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-h1);
+  font-weight: var(--r2-w-semibold);
+  letter-spacing: var(--r2-tracking-tight);
+  line-height: var(--r2-leading-tight);
+  color: var(--r2-ink);
+  text-wrap: balance;
+}
+
+.r2-h2 {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-h2);
+  font-weight: var(--r2-w-semibold);
+  letter-spacing: var(--r2-tracking-tight);
+  line-height: var(--r2-leading-tight);
+  color: var(--r2-ink);
+}
+
+.r2-h3 {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-h3);
+  font-weight: var(--r2-w-semibold);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-snug);
+  color: var(--r2-ink);
+}
+
+.r2-lead {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-lead);
+  font-weight: var(--r2-w-regular);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-lead);
+  color: var(--r2-body);
+  text-wrap: pretty;
+}
+
+.r2-sub {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sub);
+  font-weight: var(--r2-w-regular);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-snug);
+  color: var(--r2-body);
+}
+
+.r2-body {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-body-size);
+  font-weight: var(--r2-w-regular);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-body);
+  color: var(--r2-body);
+  text-wrap: pretty;
+}
+
+.r2-sm {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  font-weight: var(--r2-w-regular);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-snug);
+  color: var(--r2-body);
+}
+
+.r2-xs {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-xs);
+  font-weight: var(--r2-w-regular);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-snug);
+  color: var(--r2-body);
+}
+
+/* The metadata layer. Never carries a sentence — uppercase mono at sentence
+   length is unreadable. If your mono string has a verb in it, use sans. */
+.r2-meta,
+.r2-meta-sm,
+.r2-meta-xs {
+  font-family: var(--r2-font-mono);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-meta);
+  line-height: var(--r2-leading-meta);
+  text-transform: uppercase;
+  color: var(--r2-muted);
+}
+.r2-meta    { font-size: var(--r2-meta); }
+.r2-meta-sm { font-size: var(--r2-meta-sm); }
+.r2-meta-xs { font-size: var(--r2-meta-xs); }
+
+/* Figure numerals. Mono so digits are tabular; a number is not a heading, so
+   it never takes the display tier's tracking. */
+.r2-fig-xl,
+.r2-fig-lg,
+.r2-fig-md,
+.r2-fig-sm {
+  font-family: var(--r2-font-mono);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-fig);
+  line-height: var(--r2-leading-flat);
+  font-variant-numeric: tabular-nums;
+  color: var(--r2-ink);
+}
+.r2-fig-xl { font-size: var(--r2-fig-xl); }
+.r2-fig-lg { font-size: var(--r2-fig-lg); }
+.r2-fig-md { font-size: var(--r2-fig-md); }
+.r2-fig-sm { font-size: var(--r2-fig-sm); }
+
+/* Long-form prose. The ONE place the text budget is uncapped — give it a
+   measure so the line length stays readable. */
+.r2-prose {
+  max-width: var(--r2-measure);
+}
+.r2-prose > * + * {
+  margin-top: 1em;
+}
+
+/* ============================================================================
+   2. LAYOUT AND BANDS
+   Rule 5: sections separate by ground change, not by a rule.
+   ========================================================================= */
+
+.r2-container {
+  width: 100%;
+  max-width: var(--r2-container);
+  margin-inline: auto;
+  padding-inline: var(--r2-gutter);
+}
+
+.r2-container-wide {
+  width: 100%;
+  max-width: var(--r2-container-wide);
+  margin-inline: auto;
+  padding-inline: var(--r2-gutter);
+}
+
+.r2-section {
+  padding-block: var(--r2-section);
+}
+.r2-section-tight {
+  padding-block: var(--r2-section-tight);
+}
+
+/* The bands. Alternate these — never two of the same in a row, which produces
+   an accidental 256px void where a section boundary should be. */
+.r2-band-paper  { background: var(--r2-paper); }
+.r2-band-canvas { background: var(--r2-canvas); }
+.r2-band-linen  { background: var(--r2-linen); }
+
+/* A dark band. Sets its own ground because .r2-invert only remaps tokens. */
+.r2-invert {
+  background: var(--r2-canvas);
+  color: var(--r2-body);
+}
+
+/* ============================================================================
+   3. SURFACES
+   Rule 3, the one-step rule: an element sits at least one tier from its ground.
+   A bordered card on --r2-inset has a 1.01:1 border and is invisible.
+   ========================================================================= */
+
+/* The base unit. White card — belongs on a canvas or linen band. */
+.r2-card {
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-lg);
+}
+
+/* A tinted panel — belongs INSIDE a white card, or on a paper band. */
+.r2-panel {
+  background: var(--r2-linen);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-md);
+}
+
+/* The deepest recess: code blocks, empty states. Note it has NO border —
+   at 1.01:1 the border would not render, so the tier step does the work. */
+.r2-well {
+  background: var(--r2-inset);
+  border-radius: var(--r2-r-md);
+}
+
+/* Large panel — hero product surface, a full-width feature container. */
+.r2-panel-xl {
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-xl);
+}
+
+/* The house unit. Sonarly's pattern, and the best answer to "how do I explain
+   this without a paragraph": drawn UI fragment on tint, one sentence below. */
+.r2-bento {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-lg);
+}
+.r2-bento__visual {
+  min-height: 200px;
+  padding: 24px;
+  background: var(--r2-linen);
+  border-bottom: 1px solid var(--r2-line);
+}
+.r2-bento__body {
+  padding: 24px;
+}
+.r2-bento__body > * + * {
+  margin-top: 8px;
+}
+
+/* Icon card — the bento's sibling, for an ABSTRACT concept with no UI to draw
+   (deliverability, compliance, uptime). A single 64px line icon at 3px stroke
+   in --r2-accent, centred in a tall empty area, no tinted panel behind it.
+
+   The accent is legitimate here: it is a MARK, not text, and at 3.01:1 it
+   clears the 3.0 threshold for graphical objects. It would fail as a label.
+   Note that 3.01 is the WORST-ground figure and there is no headroom in it —
+   an icon card on --r2-inset is exactly at the line, which is one more reason
+   the one-step rule (never put a card on the deepest tier) is not optional.
+
+   Reach for .r2-bento first. If the concept has a real interface, draw the
+   interface — an icon is what you use when there is genuinely nothing to show. */
+.r2-card-icon {
+  position: relative;
+  overflow: hidden;
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-lg);
+}
+.r2-card-icon__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 256px;
+}
+.r2-card-icon__visual svg {
+  width: 64px;
+  height: 64px;
+  color: var(--r2-accent);
+  stroke-width: 3;
+}
+.r2-card-icon__body {
+  padding: 0 24px 24px;
+}
+.r2-card-icon__body > * + * {
+  margin-top: 8px;
+}
+/* Corner affordance marker. Decorative, so it takes --r2-faint, which is
+   explicitly not-text-safe and therefore correct for exactly this. */
+.r2-card-icon__corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--r2-faint);
+}
+
+/* The hero product panel's bloom. ONE per page, behind the panel, never free-
+   floating. Sits behind its parent's content, so the parent needs a stacking
+   context of its own or the bloom paints over the page (pitfalls.md §10). */
+.r2-bloom {
+  position: relative;
+  isolation: isolate;
+}
+.r2-bloom::before {
+  content: '';
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  background: var(--r2-bloom);
+  pointer-events: none;
+}
+
+/* The one border meant to be CHOSEN — highlighted plan, selected card.
+   Near-black, not accent: the accent marks focus, not selection. */
+.r2-card-chosen {
+  border-color: var(--r2-line-ink);
+  box-shadow: inset 0 0 0 1px var(--r2-line-ink);
+}
+
+/* Elevation. Rule 7: before adding one, answer what it floats ABOVE.
+   "Nothing, it's in the grid" means it gets a border and no shadow. */
+.r2-lift       { box-shadow: var(--r2-lift); }
+.r2-lift-panel { box-shadow: var(--r2-lift-panel); }
+
+/* ============================================================================
+   4. BUTTONS
+   Rule 4: near-black is the action, the accent is the pointer.
+   Exactly one .r2-btn--primary visible per viewport.
+   ========================================================================= */
+
+.r2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-flat);
+  border: 1px solid transparent;
+  border-radius: var(--r2-r-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--r2-dur-fast) var(--r2-ease-out),
+    border-color var(--r2-dur-fast) var(--r2-ease-out),
+    color var(--r2-dur-fast) var(--r2-ease-out);
+}
+
+/* Hover LIGHTENS. On a bright ground a black control going darker reads dead;
+   going lighter reads pressed-ready. */
+.r2-btn--primary {
+  background: var(--r2-action);
+  color: var(--r2-on-action);
+}
+.r2-btn--primary:hover {
+  background: var(--r2-action-hover);
+}
+
+.r2-btn--secondary {
+  background: transparent;
+  border-color: var(--r2-line-strong);
+  color: var(--r2-ink);
+}
+.r2-btn--secondary:hover {
+  background: var(--r2-linen);
+  border-color: var(--r2-ink);
+}
+
+.r2-btn:active {
+  transform: translateY(1px);
+}
+
+.r2-btn:disabled,
+.r2-btn[aria-disabled='true'] {
+  color: var(--r2-faint);
+  background: var(--r2-linen);
+  border-color: var(--r2-line);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* The accent's main job. Appears beside the primary constantly — this pairing
+   IS the CTA block: black button, accent link, nothing else. */
+.r2-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-snug);
+  color: var(--r2-accent-text);   /* never --r2-accent: that is 4.00:1 */
+  cursor: pointer;
+}
+.r2-link__arrow {
+  transition: transform var(--r2-dur-fast) var(--r2-ease-out);
+}
+.r2-link:hover .r2-link__arrow {
+  transform: translateX(3px);
+}
+
+/* Inline prose link — underlined, because colour alone is not an affordance. */
+.r2-link-inline {
+  color: var(--r2-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--r2-accent-line);
+}
+.r2-link-inline:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ============================================================================
+   5. EYEBROWS
+   Pick ONE variant per page, not per section.
+   ========================================================================= */
+
+.r2-eyebrow {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  font-weight: var(--r2-w-regular);
+  letter-spacing: var(--r2-tracking-snug);
+  color: var(--r2-muted);
+}
+
+/* NEVER rotate this pill's hue per section. The third reference does exactly
+   that and it is the one thing from it not to copy — it turns the accent into
+   decoration and rule 4 stops meaning anything. */
+.r2-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-xs);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-snug);
+  line-height: var(--r2-leading-flat);
+  color: var(--r2-accent-text);
+  background: var(--r2-accent-wash);
+  border-radius: var(--r2-r-pill);
+}
+
+/* Credibility badge — an eyebrow carrying a logo ("Backed by <investor>",
+   "SOC 2 compliant"). Deliberately NEUTRAL, not accent: the claim is the
+   borrowed authority, and tinting it blue spends the accent on something
+   that is already doing its own work. */
+.r2-badge-credibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  font-weight: var(--r2-w-regular);
+  line-height: var(--r2-leading-flat);
+  color: var(--r2-body);
+  background: var(--r2-linen);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-pill);
+}
+.r2-badge-credibility__mark {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* The friction-remover under a CTA pair — "No card required", "One command to
+   install". This is text that EARNS its place: it answers the objection the
+   button just raised. Not the same thing as filler. */
+.r2-hint {
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-xs);
+  font-weight: var(--r2-w-regular);
+  letter-spacing: var(--r2-tracking-snug);
+  color: var(--r2-muted);
+}
+
+/* ============================================================================
+   6. CHIPS AND STATUS
+   ========================================================================= */
+
+.r2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-family: var(--r2-font-mono);
+  font-size: var(--r2-meta-xs);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-meta);
+  line-height: var(--r2-leading-flat);
+  text-transform: uppercase;
+  color: var(--r2-muted);
+  background: var(--r2-linen);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-sm);
+  white-space: nowrap;
+}
+
+.r2-chip--accent {
+  color: var(--r2-accent-text);
+  background: var(--r2-accent-wash);
+  border-color: var(--r2-accent-line);
+}
+
+/* Never place an --info chip inside an accent-marked card: both are blue, and
+   the status stops reading as a status. NOTE this is NOT the ancestor's rule —
+   Riley banned --critical there, because its accent was orange. Here red is
+   safe and blue is the hazard. Prefer dropping --info from a page entirely and
+   letting the accent carry informational emphasis. */
+.r2-chip--positive { color: var(--r2-positive); background: var(--r2-positive-wash); border-color: transparent; }
+.r2-chip--caution  { color: var(--r2-caution);  background: var(--r2-caution-wash);  border-color: transparent; }
+.r2-chip--critical { color: var(--r2-critical); background: var(--r2-critical-wash); border-color: transparent; }
+.r2-chip--info     { color: var(--r2-info);     background: var(--r2-info-wash);     border-color: transparent; }
+
+/* A discarded item goes faint and stops mattering. It does NOT go red — red is
+   a failed state, not a rejected one. */
+.r2-discarded {
+  color: var(--r2-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--r2-line-strong);
+}
+
+/* The only pulsing thing in the system. */
+.r2-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r2-r-pill);
+  background: var(--r2-accent);
+  flex-shrink: 0;
+}
+.r2-dot--live {
+  animation: r2-pulse 2s var(--r2-ease-inout) infinite;
+}
+@keyframes r2-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--r2-accent-ring); }
+  50%      { box-shadow: 0 0 0 5px transparent; }
+}
+
+/* ============================================================================
+   7. SEGMENTED CONTROL
+   The thumb is the one place a shadow does affordance work, not decoration.
+   ========================================================================= */
+
+.r2-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--r2-linen);
+  border-radius: var(--r2-r-pill);
+}
+.r2-segmented__item {
+  padding: 7px 18px;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  font-weight: var(--r2-w-medium);
+  line-height: var(--r2-leading-flat);
+  color: var(--r2-body);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r2-r-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--r2-dur-fast) var(--r2-ease-out),
+    color var(--r2-dur-fast) var(--r2-ease-out);
+}
+.r2-segmented__item:hover {
+  color: var(--r2-ink);
+}
+.r2-segmented__item[aria-selected='true'] {
+  color: var(--r2-ink);
+  background: var(--r2-paper);
+  box-shadow: var(--r2-lift);
+}
+
+/* ============================================================================
+   8. TABS
+   The active rule is one of the accent's three jobs.
+   ========================================================================= */
+
+.r2-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--r2-line);
+}
+.r2-tabs__item {
+  position: relative;
+  padding: 14px 0;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  font-weight: var(--r2-w-medium);
+  color: var(--r2-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--r2-dur-fast) var(--r2-ease-out);
+}
+.r2-tabs__item:hover {
+  color: var(--r2-ink);
+}
+.r2-tabs__item[aria-selected='true'] {
+  color: var(--r2-ink);
+}
+.r2-tabs__item[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--r2-accent);
+}
+
+/* ============================================================================
+   9. ACCORDION
+   Bottom border only, no card. Cards around accordion rows double the border
+   count for nothing.
+   ========================================================================= */
+
+.r2-accordion__row {
+  border-bottom: 1px solid var(--r2-line);
+}
+.r2-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 20px 0;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sub);
+  font-weight: var(--r2-w-medium);
+  color: var(--r2-ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.r2-accordion__icon {
+  flex-shrink: 0;
+  color: var(--r2-muted);
+  transition: transform var(--r2-dur-base) var(--r2-ease-out);
+}
+.r2-accordion__trigger[aria-expanded='true'] .r2-accordion__icon {
+  transform: rotate(45deg);
+}
+.r2-accordion__content {
+  padding-bottom: 20px;
+  max-width: var(--r2-measure);
+}
+
+/* ============================================================================
+   10. INPUTS
+   ========================================================================= */
+
+.r2-input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-body-size);
+  letter-spacing: var(--r2-tracking-snug);
+  color: var(--r2-ink);
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-md);
+  transition:
+    border-color var(--r2-dur-fast) var(--r2-ease-out),
+    box-shadow var(--r2-dur-fast) var(--r2-ease-out);
+}
+.r2-input::placeholder {
+  color: var(--r2-faint);
+}
+.r2-input:hover {
+  border-color: var(--r2-line-strong);
+}
+.r2-input:focus {
+  outline: none;
+  border-color: var(--r2-accent-line);
+  box-shadow: 0 0 0 3px var(--r2-accent-ring);
+}
+.r2-input[aria-invalid='true'] {
+  border-color: var(--r2-critical);
+}
+
+/* ============================================================================
+   11. ROWS AND LISTS
+   The third tier of the card system — a bordered row inside a tinted panel.
+   ========================================================================= */
+
+.r2-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-md);
+}
+.r2-row__icon {
+  flex-shrink: 0;
+  color: var(--r2-muted);
+}
+.r2-row--marked {
+  border-color: var(--r2-accent-line);
+}
+
+/* A table that reads as rules, not as a grid of boxes. */
+.r2-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.r2-table th {
+  padding: 10px 12px;
+  font-family: var(--r2-font-mono);
+  font-size: var(--r2-meta);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-meta);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--r2-muted);
+  border-bottom: 1px solid var(--r2-line);
+}
+.r2-table td {
+  padding: 12px;
+  font-size: var(--r2-sm);
+  color: var(--r2-body);
+  border-bottom: 1px solid var(--r2-line);
+}
+.r2-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ============================================================================
+   12. STEP / JOURNEY
+   Connector-linked step cards. The connector is a hairline; the active step is
+   accent-marked. This replaces "here's how the flow works" as a paragraph.
+   ========================================================================= */
+
+.r2-steps {
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+/* The connector sits BEHIND the cards. Note it is on the container, not on a
+   pseudo-element of each card — a per-card connector overhangs the last one. */
+.r2-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  inset-inline: 12%;
+  height: 1px;
+  background: var(--r2-line);
+  z-index: 0;
+}
+.r2-step {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  background: var(--r2-paper);
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-md);
+}
+.r2-step__index {
+  font-family: var(--r2-font-mono);
+  font-size: var(--r2-meta);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-meta);
+  color: var(--r2-faint);
+}
+.r2-step--active {
+  border-color: var(--r2-accent-line);
+}
+.r2-step--active .r2-step__index {
+  color: var(--r2-accent-text);
+}
+
+/* ============================================================================
+   13. STAT ROW
+   Oversized figure numerals. Replaces "it's fast / cheap / accurate".
+   ========================================================================= */
+
+.r2-stat__value {
+  font-family: var(--r2-font-mono);
+  font-size: var(--r2-fig-xl);
+  font-weight: var(--r2-w-medium);
+  letter-spacing: var(--r2-tracking-fig);
+  line-height: var(--r2-leading-flat);
+  font-variant-numeric: tabular-nums;
+  color: var(--r2-ink);
+}
+.r2-stat__label {
+  margin-top: 8px;
+  font-family: var(--r2-font-sans);
+  font-size: var(--r2-sm);
+  color: var(--r2-body);
+}
+/* A figure without a source is a claim without a receipt. */
+.r2-stat__source {
+  margin-top: 4px;
+  font-family: var(--r2-font-mono);
+  font-size: var(--r2-meta-xs);
+  letter-spacing: var(--r2-tracking-meta);
+  text-transform: uppercase;
+  color: var(--r2-faint);
+}
+
+/* ============================================================================
+   14. MARQUEE
+   Must carry real information — real logos, real sources. Never filler words.
+   ========================================================================= */
+
+.r2-marquee {
+  position: relative;
+  overflow: hidden;
+  /* The edge fade. mask-image beats two gradient overlays: an overlay has to
+     know the band colour, so it breaks the moment the section moves.
+
+     THE ONE COMMENTED EXCEPTION TO RULE 1 in this file. The #000 here is not a
+     colour — in a mask it is an alpha value meaning "fully opaque", and it
+     renders nothing. It cannot be tokenised without making the token lie about
+     what it is. A rule-1 grep will flag this line; this comment is the answer.
+     If a second consumer appears, that is a missing token, not an exception. */
+  mask-image: linear-gradient(to right, transparent, #000 96px, #000 calc(100% - 96px), transparent);
+}
+.r2-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  animation: r2-marquee 42s linear infinite;
+}
+.r2-marquee:hover .r2-marquee__track {
+  animation-play-state: paused;
+}
+@keyframes r2-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }   /* requires the track duplicated once */
+}
+
+/* ============================================================================
+   15. MOTION
+   One reveal recipe, used everywhere. See references/motion.md.
+   ========================================================================= */
+
+.r2-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--r2-dur-reveal) var(--r2-ease-out),
+    transform var(--r2-dur-reveal) var(--r2-ease-out);
+}
+.r2-reveal[data-revealed='true'] {
+  opacity: 1;
+  transform: none;
+}
+/* Stagger by index: style={{ '--r2-i': i }}. Cap the index at 6 — beyond that
+   the last item waits over half a second and the group stops reading as a group.
+   The `, 0` fallback is not decorative: an undefined custom property voids the
+   WHOLE declaration, so without it a missing --r2-i kills transition-delay
+   silently. See pitfalls.md §2. */
+.r2-reveal[style*='--r2-i'] {
+  transition-delay: calc(var(--r2-i, 0) * var(--r2-stagger));
+}
+
+/* ============================================================================
+   16. FOCUS
+   Rings must not inherit a hover transition — a ring that fades in over 320ms
+   reads as lag. Every interactive element gets this at BUILD time.
+   ========================================================================= */
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--r2-accent);   /* clears 3.0 as a mark */
+  outline-offset: 2px;
+  border-radius: var(--r2-r-sm);
+  transition: none;
+}
+
+::selection {
+  background: var(--r2-accent-wash);
+  color: var(--r2-ink);
+}
+
+/* ============================================================================
+   17. REDUCED MOTION
+   Ambient motion stops. Auto-advancing content must resolve to a static FULL
+   state, not a frozen partial one — a reveal stuck at opacity 0 is a blank page.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .r2-marquee__track,
+  .r2-dot--live {
+    animation: none;
+  }
+  .r2-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   17. TOOTH — the one ambient texture.
+
+   ONE fixed pseudo-element on <body>, never per-section. Per-section grain
+   produces visible seams at band boundaries, because the noise restarts.
+
+   It does not move. That is what keeps it clear of motion.md's ban on ambient
+   motion rather than being an exception to it.
+
+   Ceiling is --r2-tooth-opacity (0.018), and it is a ceiling: grain is noise
+   added to both sides of every hairline boundary, and --r2-line clears its
+   ground by as little as 1.14 on linen. Raise it and the structure goes before
+   the texture does.
+   ========================================================================= */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;                  /* above the ground, below all content */
+  pointer-events: none;
+  opacity: var(--r2-tooth-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Content must out-stack the tooth. Without this the grain sits ON the text
+   at 0.018 — invisible on a screenshot, faintly muddy on a real display, and
+   almost impossible to diagnose after the fact. */
+body > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================================
+   18. BLUR — surfaces that float over CONTENT.
+
+   Not over the page: blurring a flat --r2-canvas produces --r2-canvas, so a
+   backdrop-filter there is pure cost. This is for a command palette over a
+   list, a sticky header overlapping content, a modal over a dimmed page.
+
+   --r2-scrim is 0.78 so that --r2-ink measures 8.8:1 even over pure black.
+   Text on one of these is --r2-ink ONLY — see light-surfaces.md §2.6.
+   ========================================================================= */
+
+.r2-blurred {
+  background: var(--r2-scrim);
+  backdrop-filter: blur(var(--r2-blur));
+  -webkit-backdrop-filter: blur(var(--r2-blur));
+  border: 1px solid var(--r2-line);
+  border-radius: var(--r2-r-xl);
+  box-shadow: var(--r2-lift-panel);
+}
+
+/* No backdrop-filter support, or the user has asked for less: fall back to an
+   OPAQUE ground. A translucent panel with no blur behind it is unreadable in a
+   way the blurred version never is. */
+@supports not (backdrop-filter: blur(1px)) {
+  .r2-blurred {
+    background: var(--r2-paper);
+  }
+}

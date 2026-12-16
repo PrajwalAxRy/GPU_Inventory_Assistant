@@ -1,0 +1,393 @@
+/* ============================================================================
+   RILEY 2 — design tokens
+   ----------------------------------------------------------------------------
+   This is the ONLY file permitted to contain a colour value, a font-size, or a
+   line-height. A literal anywhere else is a bug.
+
+   Every contrast figure in the comments was computed with the script in
+   references/light-surfaces.md, not estimated. If you change a value, re-run it.
+
+   Riley 2 is Riley with the warmth removed. Same bones, same type scale, same
+   geometry, same motion — a cool neutral ground and a blue accent instead of
+   warm paper and orange. The ONE structural consequence of that swap is the
+   accent: see the ACCENT block, which is the only place this file departs from
+   its ancestor by more than a hex value.
+
+   Paste onto :root. The .r2-invert block MUST follow in the same file.
+   ========================================================================= */
+
+:root {
+  /* --------------------------------------------------------------------------
+     GROUNDS — four neutral levels. Rule 2 inverts from the ancestor system:
+     no WARM neutral exists here. Every ground is a true grey with a faint cool
+     cast picked up from --r2-ink, and the cast is what stops it reading as the
+     framework default.
+
+     The ladder is deliberately proportioned like Riley's, step for step:
+       paper -> canvas  1.11   (Riley 1.05)
+       canvas -> linen  1.07   (Riley 1.07)
+       linen -> inset   1.12   (Riley 1.10)
+       full span        1.33   (Riley 1.24)
+     Slightly wider overall, because a neutral ground gives the eye no hue cue
+     to separate two tiers with — only lightness. That is also why --r2-canvas
+     is the page default rather than paper: starting one tier down leaves room
+     for a white-ish card to sit ABOVE the page, which is the whole mechanic.
+     ----------------------------------------------------------------------- */
+  --r2-paper:          #F7F8F8;   /* card faces; the brighter alternating band */
+  --r2-canvas:         #ECECEC;   /* page ground — the default                 */
+  --r2-linen:          #E5E5E6;   /* tinted panel; the dimmer alternating band */
+  --r2-inset:          #D8D9DC;   /* wells: code blocks, empty states          */
+
+  /* --------------------------------------------------------------------------
+     HAIRLINES
+     --r2-line contrast vs each ground:  paper 1.34 · canvas 1.21 · linen 1.14 ·
+     inset 1.01. That last value is why the one-step rule exists — a bordered
+     card sitting on --r2-inset has NO visible border at all. It is marginally
+     worse here than in Riley (1.05), because the ground ladder sits lower and
+     a hairline has less headroom above --r2-inset before it becomes text.
+     ----------------------------------------------------------------------- */
+  --r2-line:           #D5D8DC;   /* default border: cards, rows, inputs       */
+  --r2-line-strong:    #BEC3C9;   /* hover state of a bordered control         */
+  --r2-line-ink:       #0F141A;   /* the one border meant to be CHOSEN         */
+
+  /* --------------------------------------------------------------------------
+     TEXT — four levels. Worst-ground ratio in the comment.
+     ----------------------------------------------------------------------- */
+  --r2-ink:            #0F141A;   /* 13.11 — headlines, values. Never #000     */
+  --r2-body:           #4A515B;   /*  5.68 — all running prose. The default    */
+  --r2-muted:          #5C636D;   /*  4.30 — AA on paper/canvas/linen.         */
+                                  /*         Use --r2-body on inset ONLY.      */
+  --r2-faint:          #8A9099;   /*  2.28 — NEVER text. Disabled, icon        */
+                                  /*         strokes, decorative rules only.   */
+
+  /* --------------------------------------------------------------------------
+     ACCENT — one hue, three jobs: link · active/live · focal point.
+     There is no accent-filled button: white on --r2-accent is 4.26, which is
+     below AA for body text and only clears the large-text bar.
+
+     WHY THIS IS NOT THE BRAND'S #1E9CF1, which is the question this block
+     exists to answer. That value is a LIGHT blue: against these grounds it
+     scores 2.79 / 2.51 / 2.36 / 2.10, failing the 3.0 non-text threshold
+     (WCAG 1.4.11) on ALL FOUR — so a 6px live dot or a 2px active rule in it
+     is genuinely hard to see, not a matter of taste. Riley's orange cleared
+     that bar on paper at 3.39, which is why the ancestor could run a single
+     accent token and this system, at that value, could not.
+
+     #1580C6 is the same hue carried down until it holds at 3.01 on the worst
+     ground. That buys back the single-token rule: ONE accent, usable as a
+     mark anywhere on light, no area/mark split to remember.
+
+     #1E9CF1 is not discarded — it is the INVERTED-band value. See .r2-invert.
+     ----------------------------------------------------------------------- */
+  --r2-accent:         #1580C6;   /* MARKS AND AREA — dot, rule, bar, fill.    */
+                                  /*  3.01 worst · 4.35 w/ --r2-ink on it      */
+  --r2-accent-text:    #0B5E99;   /*  4.84 worst — ALL accent text and links   */
+  --r2-accent-solid:   #1272B4;   /*  5.13 w/ white — the rare filled control  */
+  --r2-accent-wash:    #E7F3FD;   /* chip + callout ground; pair w/ accent-text */
+  --r2-accent-line:    rgba(21, 128, 198, 0.35);
+  --r2-accent-ring:    rgba(21, 128, 198, 0.14);   /* focus ring fill          */
+
+  /* --------------------------------------------------------------------------
+     ACTION — near-black. Rule 4: this is the button, not the accent.
+     Hover LIGHTENS: on a bright ground a black control going darker reads dead.
+     ----------------------------------------------------------------------- */
+  --r2-action:         #0F141A;   /* 18.50 with white                          */
+  --r2-action-hover:   #262E38;
+  --r2-on-action:      #FFFFFF;
+
+  /* --------------------------------------------------------------------------
+     SEMANTIC — four. Not the accent.
+
+     The collision moved. In Riley, --r2-critical (red) sat next to an orange
+     accent and the two could be confused. Here the accent is blue, so the
+     hazard is --r2-info: a blue "info" badge inside an accent-marked card is
+     indistinguishable from an accent mark. Prefer dropping info entirely and
+     letting the accent carry informational emphasis; if you keep it, never put
+     an info badge inside an accent-marked card.
+
+     All four carry white text on their solid fill.
+     ----------------------------------------------------------------------- */
+  --r2-positive:       #1A6B42;   /* 4.61 worst · 6.51 w/ white */
+  --r2-positive-wash:  #E9F3EE;
+  --r2-caution:        #795005;   /* 5.02 worst · 7.09 w/ white */
+  --r2-caution-wash:   #F7F0DF;
+  --r2-critical:       #AC2A19;   /* 4.80 worst · 6.78 w/ white */
+  --r2-critical-wash:  #F8ECEA;
+  --r2-info:           #17548F;   /* 5.51 worst · 7.77 w/ white — see above    */
+  --r2-info-wash:      #E9F0F8;
+
+  /* --------------------------------------------------------------------------
+     CHART SERIES — categorical, 6. All clear 3.0 as marks on paper AND linen.
+
+     Series 1 is the accent FAMILY, not --r2-accent itself: the raw #1E9CF1
+     scores 2.36 on linen and would vanish as a 2px line. #1478BE is the same
+     hue carried down until it holds. Series 2 is deliberately violet rather
+     than the ancestor's navy — a second blue beside a blue accent reads as two
+     states of the same thing.
+     Read the `dataviz` skill before building any chart.
+     ----------------------------------------------------------------------- */
+  --r2-series-1:       #1478BE;   /* paper 4.43 · linen 3.74 */
+  --r2-series-2:       #5A4FCF;   /* paper 5.71 · linen 4.83 */
+  --r2-series-3:       #2F7A4E;   /* paper 4.92 · linen 4.16 */
+  --r2-series-4:       #B34A12;   /* paper 5.05 · linen 4.27 */
+  --r2-series-5:       #A8761A;   /* paper 3.74 · linen 3.16 */
+  --r2-series-6:       #217C88;   /* paper 4.59 · linen 3.88 */
+
+  /* --------------------------------------------------------------------------
+     ELEVATION — exactly two, and both must be earned. Border is the default.
+
+     The ancestor's reasoning INVERTS here and the value changes with it. Riley
+     tinted its shadows warm because a neutral-black shadow on warm paper turns
+     the paper grey at the edges. This ground IS neutral grey, so a warm shadow
+     is the thing that would read wrong — it puts an uncontrolled warm hue on a
+     cool ground, which is rule 2 broken from the other direction. These are
+     keyed to --r2-ink, so the shadow is the same hue family as the ink.
+     ----------------------------------------------------------------------- */
+  --r2-lift:
+    0 1px 2px -1px rgba(15, 20, 26, 0.10),
+    0 3px 8px -2px rgba(15, 20, 26, 0.08);
+  --r2-lift-panel:
+    0 1px 2px -1px rgba(15, 20, 26, 0.10),
+    0 6px 16px -4px rgba(15, 20, 26, 0.10),
+    0 20px 44px -8px rgba(15, 20, 26, 0.10);
+
+  /* THE ONE PERMITTED BLOOM — hero product panel only, nowhere else.
+     A bounded glow behind a panel reads as the product emitting light; the same
+     gradient floating free on the page is the decorative orb this system bans
+     (media.md §9). Accent-keyed. Alpha runs slightly higher than the ancestor's
+     because #1580C6 is darker than the blue it replaced and a glow is the one
+     place where luminance, not contrast, is the point. */
+  --r2-bloom: radial-gradient(
+    58% 58% at 50% 46%,
+    rgba(21, 128, 198, 0.20) 0%,
+    rgba(21, 128, 198, 0.07) 46%,
+    transparent 72%
+  );
+
+  /* --------------------------------------------------------------------------
+     RADII — decreases as you nest. A --r2-r-md panel inside a --r2-r-lg card.
+     Equal radii nested read as a mistake; larger-inside-smaller reads as a bug.
+
+     Tightened one notch from the ancestor's 8/12/16/24. 24px on a card is
+     friendly; 18px is assured, and on a cool neutral ground that difference
+     matters more than it did on warm paper — warmth was already doing the
+     softening, so the geometry didn't have to. Take it out and a generous
+     radius stops reading as approachable and starts reading as unshaped.
+     ----------------------------------------------------------------------- */
+  --r2-r-sm:            6px;      /* chips, small buttons        */
+  --r2-r-md:           10px;      /* rows, inner panels          */
+  --r2-r-lg:           14px;      /* cards                       */
+  --r2-r-xl:           18px;      /* large panels, hero cards    */
+  --r2-r-pill:        999px;      /* buttons and badges ONLY     */
+
+  /* --------------------------------------------------------------------------
+     TOOTH — one global fixed pseudo-element, never per-section.
+     A faint grain is the one ambient texture this system permits, and it is
+     permitted precisely because it does NOT move (motion.md bans ambient
+     motion; this is not an exception to that, it is outside it).
+
+     The ceiling is LOWER here than on a warm ground, and the reason is
+     measurable rather than aesthetic: --r2-line clears its ground by 1.34 /
+     1.21 / 1.14 / 1.01, and grain is noise added to both sides of that
+     boundary. At 0.03 it visibly eats the linen and inset hairlines, which are
+     the only thing giving this system its structure. 0.018 is the tested
+     ceiling; treat it as a maximum, not a default to tune upward.
+
+     There is also a perceptual catch worth knowing. On warm paper grain reads
+     as *stock* — it agrees with what the ground is already implying. On a cool
+     neutral grey there is no paper being implied, so the same texture reads as
+     screen noise or a dirty panel. If it looks like dirt rather than tooth,
+     the answer is to remove it, not to raise the alpha.
+
+     Set `pointer-events: none`, put it above the ground and below everything,
+     and DISABLE it inside .r2-invert — see the note there.
+     ----------------------------------------------------------------------- */
+  --r2-tooth-opacity:   0.018;
+
+  /* --------------------------------------------------------------------------
+     BLUR — for surfaces that float over CONTENT, not over the page.
+     A backdrop-filter is expensive and it is meaningless over a flat ground:
+     blurring #ECECEC produces #ECECEC. So this is for a panel over a scrolling
+     list, over media, or over another panel — a command palette, a sticky
+     header that overlaps content, a modal over a dimmed page.
+
+     --r2-scrim is the paper that rides on top of the blur. 0.78 is chosen, not
+     picked: --r2-ink over a 0.78 scrim measures 8.8:1 even when the content
+     behind it is pure black, so text on a blurred panel is safe at any
+     backdrop. Below ~0.6 that guarantee goes, and the contrast audit CANNOT
+     catch it — see light-surfaces.md §2.6.
+
+     Text on a scrimmed surface is --r2-ink only. Never --r2-body: its 5.68
+     worst-ground figure assumes an opaque ground and does not survive one that
+     varies with whatever scrolls behind it.
+     ----------------------------------------------------------------------- */
+  --r2-blur:            16px;                          /* backdrop-filter blur */
+  --r2-scrim:           rgba(247, 248, 248, 0.78);     /* the paper on the blur */
+  --r2-scrim-media:     rgba(247, 248, 248, 0.72);     /* over a photo — light, */
+                                                       /* never a dark scrim    */
+
+  /* --------------------------------------------------------------------------
+     TYPE — 16 steps in 4 tiers. There is no seventeenth.
+     Four are clamp()s; resolve them through the browser when auditing.
+     Unchanged from the ancestor system.
+     ----------------------------------------------------------------------- */
+
+  /* Display tier — weight 600, --r2-tracking-display. Headings only. */
+  --r2-display:        clamp(44px, 5.2vw, 64px);
+  --r2-h1:             clamp(32px, 3.4vw, 44px);
+  --r2-h2:             clamp(24px, 2.2vw, 32px);
+  --r2-h3:             20px;
+  --r2-lead:           19px;      /* weight 400 — hero subcopy, section intro  */
+
+  /* Text tier — weight 400, --r2-tracking-snug. */
+  --r2-sub:            17px;
+  --r2-body-size:      16px;      /* NB: --r2-body is the COLOUR token         */
+  --r2-sm:             14px;
+  --r2-xs:             13px;
+
+  /* Meta tier — mono, weight 500, uppercase, --r2-tracking-meta. */
+  --r2-meta:           12px;      /* the layer's home size                     */
+  --r2-meta-sm:        11px;      /* micro-label inside another element        */
+  --r2-meta-xs:        10px;      /* chips, superscripts, tags                 */
+
+  /* Figure numerals — mono, weight 500, leading 1. A number is not a heading. */
+  --r2-fig-xl:         clamp(36px, 3.6vw, 52px);
+  --r2-fig-lg:         40px;
+  --r2-fig-md:         30px;
+  --r2-fig-sm:         24px;
+
+  /* --------------------------------------------------------------------------
+     TRACKING — roughly half as tight as a dark system. -0.035em on white-on-
+     black is confident; the same value on black-on-white closes the counters.
+     ----------------------------------------------------------------------- */
+  --r2-tracking-display: -0.02em;
+  --r2-tracking-tight:   -0.015em;
+  --r2-tracking-snug:    -0.008em;
+  --r2-tracking-normal:   0;
+  --r2-tracking-meta:     0.08em;
+  --r2-tracking-fig:     -0.01em;
+
+  /* --------------------------------------------------------------------------
+     LEADING — seven values. Nothing between them. A 1.55 or a 1.7 in a recipe
+     is how one size ends up rendering at four different leadings on one page.
+     Body is 1.65, not 1.6: dark ink on a bright ground needs more air.
+     ----------------------------------------------------------------------- */
+  --r2-leading-display:  1.04;
+  --r2-leading-flat:     1;
+  --r2-leading-tight:    1.12;
+  --r2-leading-snug:     1.3;
+  --r2-leading-meta:     1.4;
+  --r2-leading-lead:     1.5;
+  --r2-leading-body:     1.65;
+
+  /* WEIGHTS
+     600 is the display default. 700 exists because half the reference set uses
+     it on the hero and it holds up at that size — but it is permitted on the
+     --r2-display step ONLY. A bold h1/h2 tips the page from restrained into
+     shouty, and every reference that stays calm uses 600 for section heads. */
+  --r2-w-regular:      400;
+  --r2-w-medium:       500;
+  --r2-w-semibold:     600;
+  --r2-w-bold:         700;   /* --r2-display only */
+
+  /* FONTS — set these to your loaded families. */
+  --r2-font-sans:      var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --r2-font-mono:      var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* --------------------------------------------------------------------------
+     LAYOUT — section padding is deliberately tighter than a hairline system.
+     A card-dense page carries its own internal whitespace; 160px on top of that
+     reads as a broken page rather than a generous one.
+     ----------------------------------------------------------------------- */
+  --r2-container:       1200px;
+  --r2-container-wide:  1320px;   /* chart-bearing / four-up sections only     */
+  --r2-measure:          680px;   /* long-form prose max-width                 */
+  --r2-gutter:            40px;
+  --r2-section:          128px;
+  --r2-section-tight:     96px;   /* never below 80                            */
+
+  /* --------------------------------------------------------------------------
+     MOTION — see references/motion.md. Unchanged from the ancestor system.
+     ----------------------------------------------------------------------- */
+  --r2-dur-fast:        150ms;    /* hover, focus, colour swaps                */
+  --r2-dur-base:        220ms;    /* the default structural transition         */
+  --r2-dur-slow:        320ms;    /* accordion, panel, layout change           */
+  --r2-dur-reveal:      500ms;    /* the scroll reveal — one value, everywhere  */
+  --r2-stagger:         100ms;    /* delay per index in a staggered group       */
+  --r2-ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --r2-ease-inout:      cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ============================================================================
+   INVERT — dark bands.
+   Riley 2 is a light system with inverted BANDS, not a dual-theme system. There
+   is no toggle and no prefers-color-scheme branch.
+
+   This remaps the SAME token names, so components don't know they're inverted.
+   A .r2-card looks correct in both. Never write a .r2-card--dark.
+
+   Earns it: the closing CTA, the footer, and AT MOST ONE mid-page band.
+   Three or more and the page stops being a light page.
+   ========================================================================= */
+
+.r2-invert {
+  --r2-paper:          #141A21;
+  --r2-canvas:         #0F141A;
+  --r2-linen:          #1B222B;
+  --r2-inset:          #232B35;
+
+  --r2-line:           #2E3742;   /* 1.19–1.53 vs the dark grounds */
+  --r2-line-strong:    #3F4A57;
+  --r2-line-ink:       #F4F6F7;   /* the CHOSEN border inverts to near-white */
+
+  --r2-ink:            #F4F6F7;   /* 13.19 worst */
+  --r2-body:           #B6BDC6;   /*  7.55 worst */
+  --r2-muted:          #8A929C;   /*  4.54 worst — AA on all four dark grounds */
+  --r2-faint:          #5A626C;   /*  2.31 worst — NEVER text, same as light   */
+
+  /* THIS is where #1E9CF1 lives — the brand blue, at full strength, on the one
+     ground that can carry it. It clears AA as TEXT on every dark ground (4.82
+     worst), which it cannot do on any light one. The light palette darkens it
+     to #1580C6 out of necessity; here that darkening would be a mistake, since
+     #1580C6 on these grounds measures 3.36 and fails as text.
+
+     So the accent brightens on inversion rather than staying put. That is the
+     inverse of the ancestor system, where the accent was native to light and
+     had to be brightened for dark — here it is native to DARK and has to be
+     darkened for light. */
+  --r2-accent:         #1E9CF1;   /*  4.82 worst */
+  --r2-accent-text:    #1E9CF1;   /*  4.82 worst */
+  --r2-accent-wash:    rgba(30, 156, 241, 0.14);
+  --r2-accent-line:    rgba(79, 179, 246, 0.40);
+  --r2-accent-ring:    rgba(79, 179, 246, 0.18);
+
+  /* Grain is DISABLED inside an inverted band, not merely lowered. On dark it
+     reads as film and starts competing with the scrim on any media, and the
+     dark hairlines (1.19 worst) have even less headroom than the light ones. */
+  --r2-tooth-opacity:   0;
+
+  /* The scrim inverts with the ground — a light scrim inside a dark band is
+     the single most obvious way a blurred panel announces it was ported. */
+  --r2-scrim:          rgba(20, 26, 33, 0.78);
+  --r2-scrim-media:    rgba(20, 26, 33, 0.72);
+
+  /* The button inverts to near-white on near-black. */
+  --r2-action:         #F4F6F7;
+  --r2-action-hover:   #FFFFFF;
+  --r2-on-action:      #0F141A;
+
+  /* Semantic washes go translucent so they read on a dark ground. */
+  --r2-positive-wash:  rgba(26, 107, 66, 0.18);
+  --r2-caution-wash:   rgba(121, 80, 5, 0.22);
+  --r2-critical-wash:  rgba(172, 42, 25, 0.18);
+  --r2-info-wash:      rgba(23, 84, 143, 0.20);
+
+  /* Shadows barely read on dark — deepen and drop the tint toward true black. */
+  --r2-lift:
+    0 1px 2px -1px rgba(0, 0, 0, 0.40),
+    0 3px 8px -2px rgba(0, 0, 0, 0.30);
+  --r2-lift-panel:
+    0 1px 2px -1px rgba(0, 0, 0, 0.40),
+    0 6px 16px -4px rgba(0, 0, 0, 0.36),
+    0 20px 44px -8px rgba(0, 0, 0, 0.32);
+}
